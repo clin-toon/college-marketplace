@@ -1,33 +1,20 @@
 import { useState } from "react";
 import {
   HiOutlinePlus,
-  HiOutlinePencilSquare,
-  HiOutlineTrash,
   HiOutlineExclamationTriangle,
   HiOutlineTag,
 } from "react-icons/hi2";
 import { StatePanel } from "@/components/ui/StatePanel";
-import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+
 import { CategoryFormModal } from "@/components/admin/CategoryFormModal";
 import { useAdminCategories } from "@/features/admin/categories/hooks/useAdminCategories";
-import { useDeleteCategory } from "@/features/admin/categories/hooks/useDeleteCategory";
+
 import { formatDate } from "@/lib/format";
-import type { AdminCategory } from "@/types/category";
 
 export default function Categories() {
   const { categories, isLoading, error, retry } = useAdminCategories();
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<AdminCategory | null>(
-    null,
-  );
-  const [deletingCategory, setDeletingCategory] =
-    useState<AdminCategory | null>(null);
-
-  const { isDeleting, remove } = useDeleteCategory(() => {
-    setDeletingCategory(null);
-    retry();
-  });
 
   return (
     <div className="mx-auto max-w-5xl px-8 py-10 lg:px-12">
@@ -108,7 +95,6 @@ export default function Categories() {
                 <th className="px-5 py-3 font-medium">Description</th>
                 <th className="px-5 py-3 font-medium">Listings</th>
                 <th className="px-5 py-3 font-medium">Created</th>
-                <th className="px-5 py-3 text-right font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -129,24 +115,6 @@ export default function Categories() {
                   <td className="px-5 py-4 text-app-text-muted">
                     {formatDate(category.createdAt)}
                   </td>
-                  <td className="px-5 py-4">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        onClick={() => setEditingCategory(category)}
-                        aria-label="Edit category"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-app-text-muted transition-colors hover:bg-white/[0.06] hover:text-app-text"
-                      >
-                        <HiOutlinePencilSquare className="h-4 w-4 text-blue-400 cursor-pointer  " />
-                      </button>
-                      <button
-                        onClick={() => setDeletingCategory(category)}
-                        aria-label="Delete category"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-app-text-muted transition-colors hover:bg-danger/10 hover:text-danger"
-                      >
-                        <HiOutlineTrash className="h-4 w-4 text-red-600 cursor-pointer" />
-                      </button>
-                    </div>
-                  </td>
                 </tr>
               ))}
             </tbody>
@@ -159,31 +127,6 @@ export default function Categories() {
         onClose={() => setIsCreateOpen(false)}
         mode="create"
         onSuccess={retry}
-      />
-
-      <CategoryFormModal
-        isOpen={editingCategory !== null}
-        onClose={() => setEditingCategory(null)}
-        mode="edit"
-        category={editingCategory ?? undefined}
-        onSuccess={retry}
-      />
-
-      <ConfirmDialog
-        isOpen={deletingCategory !== null}
-        onClose={() => setDeletingCategory(null)}
-        onConfirm={() =>
-          deletingCategory && remove(deletingCategory.categoryId)
-        }
-        title="Delete this category?"
-        description={
-          deletingCategory && deletingCategory.listingCount > 0
-            ? `"${deletingCategory.name}" has ${deletingCategory.listingCount} listing(s) filed under it. Deleting it may affect those listings.`
-            : `"${deletingCategory?.name}" will be permanently removed. This can't be undone.`
-        }
-        confirmLabel="Delete"
-        isConfirming={isDeleting}
-        danger
       />
     </div>
   );
