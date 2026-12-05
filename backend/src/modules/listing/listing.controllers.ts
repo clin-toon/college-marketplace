@@ -6,9 +6,11 @@ import {
   getMyListings,
   updateListing,
   deleteListing,
+  updateListingStatusService,
 } from "./listing.services";
 import { ListingIdParam, ListingQuery } from "./listing.schema";
 import { AppError } from "../../utils/AppError";
+import { pool } from "../../db/pool";
 
 export async function getListingsFilterController(
   req: Request,
@@ -116,3 +118,13 @@ export async function deleteListingHandler(
     next(err);
   }
 }
+
+export const updateListingStatus = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { status } = req.body;
+  await updateListingStatusService(id as string, status as string);
+  res.status(200).json({
+    success: true,
+    message: `Status updated to ${status} successfully`,
+  });
+};

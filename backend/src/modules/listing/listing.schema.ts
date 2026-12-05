@@ -59,7 +59,7 @@ export const listingIdParamSchema = z.object({
 });
 
 const conditionEnum = z.enum(["new", "like_new", "good", "used"]);
-const statusEnum = z.enum(["active", "sold", "reserved", "removed"]);
+export const statusEnum = z.enum(["active", "sold", "reserved", "removed"]);
 
 // multipart/form-data fields always arrive as strings — coerce accordingly
 export const createListingSchema = z.object({
@@ -83,6 +83,15 @@ export const createListingSchema = z.object({
 export const updateListingSchema = createListingSchema.partial().extend({
   status: statusEnum.optional(),
 });
+
+export const updateListingSchemaStatus = {
+  params: z.object({
+    id: z.string().uuid(),
+  }),
+  body: z.object({
+    status: statusEnum,
+  }),
+};
 
 export type CreateListingInput = z.infer<typeof createListingSchema>;
 export type UpdateListingInput = z.infer<typeof updateListingSchema>;

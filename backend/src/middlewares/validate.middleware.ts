@@ -28,6 +28,7 @@ export function validate(schemas: ValidationSchemas): RequestHandler {
 
     for (const target of targets) {
       const schema = schemas[target];
+
       if (!schema) continue;
 
       const result = schema.safeParse(req[target]);

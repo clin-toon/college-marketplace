@@ -57,8 +57,14 @@ export function updateListing(
   return apiClient.patch<ListingMutationResponse>(`/listings/${id}`, formData);
 }
 
-export function updateListingStatus(id: string, status: ListingStatus) {
+export function updateListingStatusForAdmin(id: string, status: ListingStatus) {
   return apiClient.patch<ListingMutationResponse>(`/listings/${id}/status`, {
+    status,
+  });
+}
+
+export function updateListingStatus(id: string, status: ListingStatus) {
+  return apiClient.patch<ListingMutationResponse>(`/listings/status/${id}`, {
     status,
   });
 }

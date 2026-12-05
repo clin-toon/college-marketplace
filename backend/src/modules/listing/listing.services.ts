@@ -498,3 +498,14 @@ function toListingDetailResponse(row: ListingDetailRow) {
     updatedAt: row.updated_at,
   };
 }
+
+export const updateListingStatusService = async (
+  listId: string,
+  status: string,
+) => {
+  const arr = [status, listId];
+  const updateQuery = ` update  listings set status = $1
+where listing_id = $2`;
+
+  return await pool.query(updateQuery, arr);
+};

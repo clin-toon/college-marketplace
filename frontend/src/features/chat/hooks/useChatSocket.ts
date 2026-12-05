@@ -96,7 +96,7 @@ export function useChatSocket(
           listingId,
           receiverId: otherUserId,
           content,
-          clientId: crypto.randomUUID(), // idempotency key — server dedupes on this
+          clientId: crypto.randomUUID(),
         },
         (ack: SendAck) => {
           if (ack?.success && ack.message) {

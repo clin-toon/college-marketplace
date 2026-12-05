@@ -1,13 +1,16 @@
 import { Router } from "express";
 import { uploadListingImages } from "../../middlewares/uploadListingImages";
-import { authenticate } from "../../middlewares/auth.middleware";
+import {
+  authenticate,
+  checkAuthorizationForUpdateListing,
+} from "../../middlewares/auth.middleware";
 import { validate } from "../../middlewares/validate.middleware";
 
 import {
   listingIdParamSchema,
-  listingQuerySchema,
   createListingSchema,
   updateListingSchema,
+  updateListingSchemaStatus,
 } from "./listing.schema";
 import {
   createListingHandler,
@@ -16,9 +19,9 @@ import {
   deleteListingHandler,
   getListingDetailController,
   getListingsFilterController,
+  updateListingStatus,
 } from "./listing.controllers";
 
-import { getListingById } from "./listing.services";
 const router = Router();
 
 /**
@@ -54,6 +57,7 @@ router.patch(
   authenticate,
   uploadListingImages,
   validate({ params: listingIdParamSchema, body: updateListingSchema }),
+  checkAuthorizationForUpdateListing,
   updateListingHandler,
 );
 
@@ -61,7 +65,16 @@ router.delete(
   "/:id",
   authenticate,
   validate({ params: listingIdParamSchema }),
+  checkAuthorizationForUpdateListing,
   deleteListingHandler,
+);
+
+router.patch(
+  "/status/:id",
+  authenticate,
+  validate(updateListingSchemaStatus),
+  checkAuthorizationForUpdateListing,
+  updateListingStatus,
 );
 
 export default router;

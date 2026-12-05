@@ -130,6 +130,7 @@ function ListingManagementView({
             <span className="text-[12px] font-medium text-app-text-muted">
               Status
             </span>
+
             <StatusSelect
               value={status}
               onChange={changeStatus}
