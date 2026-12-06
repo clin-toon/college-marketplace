@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { useListings } from "@/features/admin-listings/hooks/useListings";
 import { useListingFilters } from "@/features/admin-listings/hooks/useListingFilters";
-import { useListingAnalytics } from "@/features/admin-listings/hooks/useListingAnalytics";
+
 import { useListingActions } from "@/features/admin-listings/hooks/useListingActions";
 import { useListingDetail } from "@/features/admin-listings/hooks/useListingDetail";
 import ListingStats, {
@@ -15,15 +15,7 @@ import ListingMobileCards from "@/components/admin-listings/ListingMobileCards";
 import ListingDetailsDrawer from "@/components/admin-listings/ListingDetailsDrawer";
 import ConfirmListingModal from "@/components/admin-listings/ConfirmListingModal";
 import type { ListingModalState } from "@/components/admin-listings/ConfirmListingModal";
-import AnalyticsCard from "@/components/admin-listings/AnalyticsCard";
-import ListingTimelineChart from "@/components/admin-listings/ListingTimelineChart";
-import ListingCategoryChart from "@/components/admin-listings/ListingCategoryChart";
-import ListingConditionChart from "@/components/admin-listings/ListingConditionChart";
-import PriceDistributionChart from "@/components/admin-listings/PriceDistributionChart";
-import {
-  TopFavouritedList,
-  TopSellersList,
-} from "@/components/admin-listings/TopLists";
+
 import Pagination from "@/components/admin/Pagination";
 
 export default function AdminListing() {

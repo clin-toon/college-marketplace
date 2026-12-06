@@ -21,7 +21,7 @@ const ACTION_LABELS: {
   show: (l: ListingSummary) => boolean;
 }[] = [
   { action: "view", label: "View Details", show: () => true },
-  { action: "hide", label: "Hide Listing", show: (l) => l.status !== "hidden" },
+
   { action: "show", label: "Show Listing", show: (l) => l.status === "hidden" },
   {
     action: "mark-sold",
@@ -54,7 +54,7 @@ export default function ListingsTable({ listings, onSelect, onAction }: Props) {
   }, []);
 
   return (
-    <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white md:block">
+    <div className="hidden overflow-visible rounded-xl border border-slate-200 bg-white md:block">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -122,11 +122,12 @@ export default function ListingsTable({ listings, onSelect, onAction }: Props) {
                           : listing.listingId,
                       );
                     }}
-                    className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                    className="rounded-lg p-2 cursor-pointer text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
                     aria-label="Listing actions"
                   >
                     <FaEllipsisV />
                   </button>
+
                   {openMenuId === listing.listingId && (
                     <div className="absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
                       {ACTION_LABELS.filter((a) => a.show(listing)).map(
@@ -138,7 +139,7 @@ export default function ListingsTable({ listings, onSelect, onAction }: Props) {
                               setOpenMenuId(null);
                               onAction(action, listing);
                             }}
-                            className={`block w-full px-4 py-2 text-left text-sm hover:bg-slate-50 ${
+                            className={`block cursor-pointer w-full px-4 py-2 text-left text-sm hover:bg-slate-50 ${
                               action === "mark-removed"
                                 ? "text-red-600"
                                 : "text-slate-700"

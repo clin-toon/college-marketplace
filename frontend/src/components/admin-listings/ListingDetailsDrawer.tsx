@@ -217,7 +217,7 @@ export default function ListingDetailsDrawer({
             ) : (
               <button
                 onClick={onHide}
-                className="w-full rounded-lg border border-red-200 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                className="w-full cursor-pointer rounded-lg border border-red-200 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
               >
                 Hide Listing
               </button>

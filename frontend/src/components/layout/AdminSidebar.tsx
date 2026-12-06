@@ -2,7 +2,6 @@ import { NavLink } from "react-router-dom";
 import { FiHome, FiUsers, FiGrid, FiLogOut, FiMenu, FiX } from "react-icons/fi";
 import { TbCategoryFilled } from "react-icons/tb";
 import { IoMdAnalytics } from "react-icons/io";
-import { IoSettings } from "react-icons/io5";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 
@@ -12,7 +11,6 @@ const links = [
   { to: "/admin/listings", label: "Listings", icon: FiGrid },
   { to: "/admin/categories", label: "Categories", icon: TbCategoryFilled },
   { to: "/admin/analytics", label: "Analytics", icon: IoMdAnalytics },
-  { to: "/admin/settings", label: "Settings", icon: IoSettings },
 ];
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -85,7 +83,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
         <button
           onClick={signOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-400 transition-all duration-200 hover:bg-red-500/10 hover:text-red-400"
+          className="flex cursor-pointer w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-400 transition-all duration-200 hover:bg-red-500/10 hover:text-red-400"
         >
           <FiLogOut className="h-[18px] w-[18px]" />
           Sign out
@@ -130,7 +128,7 @@ export function AdminSidebar() {
       >
         <button
           onClick={() => setOpen(false)}
-          className="absolute right-3 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+          className="cursor-pointer absolute right-3 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
           aria-label="Close menu"
         >
           <FiX className="h-5 w-5" />
