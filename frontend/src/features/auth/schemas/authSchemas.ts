@@ -20,7 +20,7 @@ const collegeEmailSchema = z
   .email("Enter a valid email address")
   .refine(
     (value) => value.toLowerCase().endsWith(`@${ALLOWED_EMAIL_DOMAIN}`),
-    `Email must be a college address ending in @${ALLOWED_EMAIL_DOMAIN}`,
+    `Please use an authorized organizational email address.`,
   );
 
 /** At least 8 characters, must contain both letters and numbers. */
