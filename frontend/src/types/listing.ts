@@ -1,5 +1,10 @@
 export type ListingCondition = "new" | "like_new" | "good" | "used";
-export type ListingStatus = "active" | "sold" | "inactive" | "reserved";
+export type ListingStatus =
+  | "active"
+  | "sold"
+  | "inactive"
+  | "reserved"
+  | "archived";
 
 export interface Listing {
   listing_id: string;

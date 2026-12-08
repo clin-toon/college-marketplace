@@ -59,7 +59,7 @@ export default function UserFilterToolbar({
             type="text"
             value={filters.search}
             onChange={(e) => onChange({ search: e.target.value })}
-            placeholder="Search by name, email, phone or user ID..."
+            placeholder="Search by name, email or user ID..."
             className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-11 pr-4 text-sm font-medium text-slate-900 shadow-sm shadow-slate-950/[0.02] outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 hover:bg-white focus:border-slate-400 focus:bg-white focus:ring-4 focus:ring-slate-900/[0.05]"
           />
         </div>

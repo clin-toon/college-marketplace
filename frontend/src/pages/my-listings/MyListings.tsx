@@ -13,10 +13,19 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useMyListings } from "@/features/my-listings/hooks/useMyListings";
 import { useDeleteListing } from "@/features/my-listings/hooks/useDeleteListing";
 import type { Listing } from "@/types/listing";
+import { HiOutlineFunnel } from "react-icons/hi2";
+import { ListingStatusTabs } from "@/components/listings/ListingStatusTabs";
+import { useListingStatusFilter } from "@/features/my-listings/hooks/useListingStatusFilter";
+import { STATUS_TABS } from "@/features/my-listings/hooks/useListingStatusFilter";
 
 export default function MyListings() {
   const { listings, pagination, setPage, isLoading, error, retry } =
     useMyListings();
+  const { activeTab, setActiveTab, counts, filtered } =
+    useListingStatusFilter(listings);
+  const activeTabLabel = STATUS_TABS.find(
+    (t) => t.value === activeTab,
+  )?.label.toLowerCase();
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingListing, setEditingListing] = useState<Listing | null>(null);
@@ -96,16 +105,32 @@ export default function MyListings() {
 
       {!isLoading && !error && listings.length > 0 && (
         <>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {listings.map((listing) => (
-              <MyListingCard
-                key={listing.listing_id}
-                listing={listing}
-                onEdit={() => setEditingListing(listing)}
-                onDelete={() => setDeletingListing(listing)}
-              />
-            ))}
+          <div className="mb-6">
+            <ListingStatusTabs
+              value={activeTab}
+              onChange={setActiveTab}
+              counts={counts}
+            />
           </div>
+
+          {filtered.length === 0 ? (
+            <StatePanel
+              icon={<HiOutlineFunnel className="h-5 w-5" />}
+              title={`No ${activeTabLabel} listings`}
+              description="Nothing on this page matches that status. Try another tab."
+            />
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filtered.map((listing) => (
+                <MyListingCard
+                  key={listing.listingId}
+                  listing={listing}
+                  onEdit={() => setEditingListing(listing)}
+                  onDelete={() => setDeletingListing(listing)}
+                />
+              ))}
+            </div>
+          )}
 
           {pagination && (
             <div className="mt-10">

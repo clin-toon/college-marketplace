@@ -137,7 +137,7 @@ export default function UserDrawer({
         <div className="border-t border-slate-100 p-4">
           <button
             onClick={() => onManagePosting(user)}
-            className={`w-full rounded-lg py-2.5 text-sm font-semibold transition-colors ${
+            className={`w-full cursor-pointer rounded-lg py-2.5 text-sm font-semibold transition-colors ${
               user.isAllowedToPost
                 ? "border border-red-200 text-red-600 hover:bg-red-50"
                 : "bg-green-600 text-white hover:bg-green-700"

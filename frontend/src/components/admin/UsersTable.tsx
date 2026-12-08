@@ -150,9 +150,6 @@ export default function UsersTable({
                 "
               />
 
-              {/* ===================================================
-                  USER
-              =================================================== */}
               <div className="min-w-0">
                 <div className="flex items-center gap-3.5">
                   <UserAvatar name={user.fullName} userId={user.userId} />
@@ -179,30 +176,18 @@ export default function UsersTable({
                 </div>
               </div>
 
-              {/* ===================================================
-                  ROLE
-              =================================================== */}
               <div className="min-w-0">
                 <RoleBadge role={user.role} />
               </div>
 
-              {/* ===================================================
-                  VERIFICATION
-              =================================================== */}
               <div className="min-w-0">
                 <VerificationPill isVerified={user.isVerified} />
               </div>
 
-              {/* ===================================================
-                  POSTING
-              =================================================== */}
               <div className="min-w-0">
                 <PostingPill isAllowed={user.isAllowedToPost} />
               </div>
 
-              {/* ===================================================
-                  LISTINGS
-              =================================================== */}
               <div>
                 <span
                   className={`
@@ -228,18 +213,12 @@ export default function UsersTable({
                 </span>
               </div>
 
-              {/* ===================================================
-                  JOINED
-              =================================================== */}
               <div>
                 <p className="text-xs font-medium text-slate-500">
                   {formatDate(user.createdAt)}
                 </p>
               </div>
 
-              {/* ===================================================
-                  ACTIONS
-              =================================================== */}
               <div
                 ref={openMenuId === user.userId ? menuRef : undefined}
                 className="relative flex justify-end"
@@ -254,6 +233,7 @@ export default function UsersTable({
                     );
                   }}
                   className="
+                  cursor-pointer
                     flex
                     h-8
                     w-8
@@ -280,9 +260,6 @@ export default function UsersTable({
                   <FaEllipsisV className="text-[11px]" />
                 </button>
 
-                {/* =================================================
-                    ACTION MENU
-                ================================================= */}
                 {openMenuId === user.userId && (
                   <div
                     className="
@@ -304,11 +281,11 @@ export default function UsersTable({
                     <button
                       type="button"
                       onClick={() => {
-                        console.log("Clicked ");
                         setOpenMenuId(null);
                         onAction("view-details", user);
                       }}
                       className="
+                      cursor-pointer
                         flex
                         w-full
                         items-center
@@ -334,6 +311,7 @@ export default function UsersTable({
                         onAction("manage-posting", user);
                       }}
                       className="
+                      cursor-pointer
                         flex
                         w-full
                         items-center

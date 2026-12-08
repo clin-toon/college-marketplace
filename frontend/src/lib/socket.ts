@@ -28,3 +28,16 @@ export function disconnectSocket() {
 export function getSocket(): Socket | null {
   return socket;
 }
+
+const STATUS_LABELS: Record<string, string> = {
+  active: "Active",
+  sold: "Sold",
+  reserved: "Reserved",
+  archived: "Archived",
+  inactive: "Inactive",
+};
+
+const STATUS_CLASSES: Record<string, string> = {
+  // ...existing entries...
+  archived: "bg-white/[0.06] text-app-text-muted ring-1 ring-white/[0.1]",
+};
