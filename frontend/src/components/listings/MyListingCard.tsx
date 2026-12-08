@@ -51,22 +51,24 @@ export function MyListingCard({
           {formatStatus(listing.status)}
         </span>
 
-        <div className="absolute right-3 top-3 flex gap-1.5">
-          <button
-            onClick={onEdit}
-            aria-label="Edit listing"
-            className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-void/50 text-white backdrop-blur-md ring-1 ring-white/[0.12] transition-transform hover:scale-110"
-          >
-            <HiOutlinePencilSquare className="h-4 w-4" />
-          </button>
-          <button
-            onClick={onDelete}
-            aria-label="Delete listing"
-            className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-void/50 text-white backdrop-blur-md ring-1 ring-white/[0.12] transition-transform hover:scale-110 hover:text-danger"
-          >
-            <HiOutlineTrash className="h-4 w-4" />
-          </button>
-        </div>
+        {listing.status === "active" && (
+          <div className="absolute right-3 top-3 flex gap-1.5">
+            <button
+              onClick={onEdit}
+              aria-label="Edit listing"
+              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-void/50 text-white backdrop-blur-md ring-1 ring-white/[0.12] transition-transform hover:scale-110"
+            >
+              <HiOutlinePencilSquare className="h-4 w-4" />
+            </button>
+            <button
+              onClick={onDelete}
+              aria-label="Delete listing"
+              className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-void/50 text-white backdrop-blur-md ring-1 ring-white/[0.12] transition-transform hover:scale-110 hover:text-danger"
+            >
+              <HiOutlineTrash className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         <span className="absolute bottom-3 left-3 rounded-lg bg-void/60 px-2.5 py-1 font-mono text-[13px] font-semibold text-cyan backdrop-blur-md ring-1 ring-white/[0.1]">
           {formatPrice(listing.price)}

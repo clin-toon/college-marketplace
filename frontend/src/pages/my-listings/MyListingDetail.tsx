@@ -166,22 +166,24 @@ function ListingManagementView({
           </div>
 
           {/* Edit / Delete */}
-          <div className="flex gap-3 border-t border-white/[0.06] pt-5">
-            <button
-              onClick={onEdit}
-              className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-blue to-blue-700 px-4 py-2.5 font-display text-[13.5px] font-semibold text-white shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_8px_20px_-8px_rgba(59,130,246,0.5)] ring-1 ring-white/[0.08] transition-all duration-150 hover:-translate-y-0.5"
-            >
-              <HiOutlinePencilSquare className="h-4 w-4" />
-              Edit listing
-            </button>
-            <button
-              onClick={onDelete}
-              className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-danger/30 bg-danger/[0.06] px-4 py-2.5 font-display text-[13.5px] font-semibold text-danger transition-colors hover:bg-danger/10"
-            >
-              <HiOutlineTrash className="h-4 w-4" />
-              Delete
-            </button>
-          </div>
+          {listing.status === "active" && (
+            <div className="flex gap-3 border-t border-white/[0.06] pt-5">
+              <button
+                onClick={onEdit}
+                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-blue to-blue-700 px-4 py-2.5 font-display text-[13.5px] font-semibold text-white shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_8px_20px_-8px_rgba(59,130,246,0.5)] ring-1 ring-white/[0.08] transition-all duration-150 hover:-translate-y-0.5"
+              >
+                <HiOutlinePencilSquare className="h-4 w-4" />
+                Edit listing
+              </button>
+              <button
+                onClick={onDelete}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-danger/30 bg-danger/[0.06] px-4 py-2.5 font-display text-[13.5px] font-semibold text-danger transition-colors hover:bg-danger/10"
+              >
+                <HiOutlineTrash className="h-4 w-4" />
+                Delete
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

@@ -4,7 +4,6 @@ import { verifyAccessToken } from "../utils/token";
 import { ACCESS_TOKEN_COOKIE } from "../config/cookies";
 import jwt from "jsonwebtoken";
 import { pool } from "../db/pool";
-import { success } from "zod";
 
 export function authenticate(req: Request, res: Response, next: NextFunction) {
   const token = req.cookies?.[ACCESS_TOKEN_COOKIE];
@@ -34,33 +33,39 @@ export const checkAuthorizationForUpdateListing = async (
   res: Response,
   next: NextFunction,
 ) => {
-  const getListingsIdOfLoggedInUser = `select l.listing_id from 
-  users u join listings l on u.user_id = l.seller_id
-  where u.user_id = $1;
-  `;
+  try {
+    const query = `
+      SELECT listing_id, status
+      FROM listings
+      WHERE seller_id = $1 AND listing_id = $2;
+    `;
 
-  const listOfIds = await pool.query(getListingsIdOfLoggedInUser, [
-    req.user?.userId,
-  ]);
+    const { rows, rowCount } = await pool.query(query, [
+      req.user?.userId,
+      req.params.id,
+    ]);
 
-  if (listOfIds.rowCount === 0) {
-    return res.status(404).json({
-      success: "false",
-      message: "Unable to find the list id ",
-    });
-  }
-  let matchFound = false;
-
-  // checking whether the current logged in user
-  listOfIds.rows.forEach((item) => {
-    if (item.listing_id == req.params.id) {
-      matchFound = true;
+    if (rowCount === 0) {
+      return res.status(403).json({
+        success: false,
+        message: "You are not authorized to update this listing",
+      });
     }
-  });
-  if (!matchFound)
-    return res.status(403).json({
-      success: false,
-      message: "You are not authorized to update this listing",
-    });
-  next();
+
+    const listing = rows[0];
+
+    if (
+      listing.status === "sold" &&
+      ["active", "reserved", "archive", "removed"].includes(req.body.status)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: `Couldn't update the status to ${req.body.status} as it is already ${listing.status}.`,
+      });
+    }
+
+    next();
+  } catch (error) {
+    next(error);
+  }
 };
